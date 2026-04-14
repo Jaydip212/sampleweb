@@ -91,16 +91,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
-            // Simulate form submission success
+            // Redirect form to WhatsApp
             const submitBtn = inquiryForm.querySelector('button[type="submit"]');
             const originalBtnText = submitBtn.innerHTML;
             
             submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Preparing...';
 
             setTimeout(() => {
-                formMessage.textContent = `Thank you, ${name}! Your inquiry has been received. We will call you shortly at ${mobile}.`;
+                const whatsappNumber = "918855843841";
+                const waMessage = `Hello Ashtabhuja CSC,%0A%0AI have an inquiry:%0A*Name:* ${name}%0A*Mobile:* ${mobile}%0A*Service:* ${service || 'None'}%0A*Message:* ${message || 'None'}`;
+                
+                window.open(`https://wa.me/${whatsappNumber}?text=${waMessage}`, '_blank');
+                
+                formMessage.textContent = `Thank you, ${name}! Redirecting to WhatsApp...`;
                 formMessage.className = 'form-message success';
+                formMessage.style.display = 'block';
                 
                 // Reset form
                 inquiryForm.reset();
@@ -112,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     formMessage.style.display = 'none';
                 }, 5000);
 
-            }, 1500); // 1.5s delay to simulate network request
+            }, 800); // 0.8s small delay
         });
     }
 
@@ -128,4 +134,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Trigger initial scroll to apply states
     window.dispatchEvent(new Event('scroll'));
+
+    // 6. FAQ Accordion Logic
+    const faqBoxes = document.querySelectorAll('.faq-box');
+    faqBoxes.forEach(box => {
+        box.addEventListener('click', () => {
+            const isActive = box.classList.contains('active');
+            
+            // Close all boxes first
+            faqBoxes.forEach(b => b.classList.remove('active'));
+            
+            // Open clicked box if it wasn't already open
+            if (!isActive) {
+                box.classList.add('active');
+            }
+        });
+    });
 });
